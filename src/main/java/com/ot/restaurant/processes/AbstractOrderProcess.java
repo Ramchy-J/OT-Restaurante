@@ -22,7 +22,7 @@ public abstract class AbstractOrderProcess implements Runnable {
     this.state = ProcessState.STANDBY;
   }
 
-  protected void process() {}
+  protected void process() throws Exception {}
 
   public void run() {
 
@@ -35,7 +35,11 @@ public abstract class AbstractOrderProcess implements Runnable {
         Optional.ofNullable(processorConfig.getBeforeExecute())
             .ifPresent(h -> h.accept(processorConfig, applicationContext));
 
-        process();
+        try {
+          process();
+        } catch (Exception e) {
+          throw new RuntimeException(e);
+        }
 
         Optional.ofNullable(processorConfig.getAfterExecute())
             .ifPresent(h -> h.accept(processorConfig, applicationContext));
