@@ -35,14 +35,14 @@ class AbstractOrderProcessTest {
   }
 
   @Test
-  void shouldInvokeProcessWhenCallingIt() {
+  void shouldInvokeProcessWhenCallingIt() throws Exception {
     dummyAbstractOrderProcessSpy.process();
 
     verify(dummyAbstractOrderProcessSpy, times(1)).process();
   }
 
   @Test
-  void shouldInvokeProcessWhenInRunVariablesAreNotNull() {
+  void shouldInvokeProcessWhenInRunVariablesAreNotNull() throws Exception {
 
     dummyAbstractOrderProcessSpy.state = ProcessState.STANDBY;
     dummyAbstractOrderProcessSpy.processorConfig = processorConfig;
